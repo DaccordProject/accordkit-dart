@@ -359,7 +359,10 @@ class GatewaySocket {
     _stopHeartbeat();
     await _sub?.cancel();
     _sub = null;
-    await _conn?.close(1001, 'going away');
+    // 1000 (normal closure) is the only RFC 6455 code the dart `web_socket`
+    // package permits an application to send; 1001 ("going away") is reserved
+    // and throws ArgumentError when passed to WebSocketChannel.sink.close.
+    await _conn?.close(1000, 'going away');
     _conn = null;
     for (final c in _controllers) {
       await c.close();
