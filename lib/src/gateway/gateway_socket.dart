@@ -109,6 +109,7 @@ class GatewaySocket {
   late final _messageUpdate = _ctrl<AccordMessage>();
   late final _messageDelete = _ctrl<Map<String, dynamic>>();
   late final _messageDeleteBulk = _ctrl<Map<String, dynamic>>();
+  late final _readStateUpdate = _ctrl<Map<String, dynamic>>();
 
   late final _reactionAdd = _ctrl<Map<String, dynamic>>();
   late final _reactionRemove = _ctrl<Map<String, dynamic>>();
@@ -193,6 +194,12 @@ class GatewaySocket {
   Stream<Map<String, dynamic>> get onMessageDelete => _messageDelete.stream;
   Stream<Map<String, dynamic>> get onMessageDeleteBulk =>
       _messageDeleteBulk.stream;
+
+  /// Fired when the server reports that the authenticated user read a channel on
+  /// another session (multi-device sync). Carries `channel_id`,
+  /// `last_read_message_id`, and `mention_count`.
+  Stream<Map<String, dynamic>> get onReadStateUpdate =>
+      _readStateUpdate.stream;
 
   Stream<Map<String, dynamic>> get onReactionAdd => _reactionAdd.stream;
   Stream<Map<String, dynamic>> get onReactionRemove => _reactionRemove.stream;
@@ -649,6 +656,9 @@ class GatewaySocket {
         break;
       case 'message.delete_bulk':
         _messageDeleteBulk.add(data);
+        break;
+      case 'read_state.update':
+        _readStateUpdate.add(data);
         break;
       case 'reaction.add':
         _reactionAdd.add(data);
