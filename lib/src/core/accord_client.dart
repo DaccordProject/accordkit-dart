@@ -212,6 +212,8 @@ class AccordClient {
   Stream<Map<String, dynamic>> get onMessageDelete => gateway.onMessageDelete;
   Stream<Map<String, dynamic>> get onMessageDeleteBulk =>
       gateway.onMessageDeleteBulk;
+  Stream<Map<String, dynamic>> get onReadStateUpdate =>
+      gateway.onReadStateUpdate;
 
   Stream<Map<String, dynamic>> get onReactionAdd => gateway.onReactionAdd;
   Stream<Map<String, dynamic>> get onReactionRemove => gateway.onReactionRemove;
