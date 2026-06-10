@@ -172,6 +172,28 @@ void main() {
       expect(r.emoji['id'], isNull);
       expect(r.emoji['name'], '🔥');
     });
+
+    test('splits custom emoji token name:id', () {
+      final r = AccordReaction.fromJson(
+          {'emoji': 'cube2:323038910819074048', 'count': 1});
+      expect(r.emoji['id'], '323038910819074048');
+      expect(r.emoji['name'], 'cube2');
+    });
+
+    test('non-numeric tail after colon stays part of the name', () {
+      final r = AccordReaction.fromJson({'emoji': ':hamburger:', 'count': 1});
+      expect(r.emoji['id'], isNull);
+      expect(r.emoji['name'], ':hamburger:');
+    });
+
+    test('map emoji keeps explicit id and name', () {
+      final r = AccordReaction.fromJson({
+        'emoji': {'id': '42', 'name': 'cube2'},
+        'count': 1,
+      });
+      expect(r.emoji['id'], '42');
+      expect(r.emoji['name'], 'cube2');
+    });
   });
 
   group('AccordSpace', () {
